@@ -1,0 +1,601 @@
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/500.css";
+@import "@fontsource/outfit/600.css";
+@import "@fontsource/outfit/700.css";
+@import "@fontsource/outfit/800.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "@fontsource/jetbrains-mono/700.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  --in-oklab: ;
+
+  --brand-cobalt: #7695CD;
+  --brand-cobalt-strong: #46649E;
+  --brand-coral: #F5897C;
+  --brand-coral-strong: #DF6B5D;
+
+  --surface-page: light-dark(#F4F7FC, #070B14);
+  --surface-card: light-dark(#FFFFFF, #0F172A);
+  --surface-elevated: light-dark(#EDF2FA, #162036);
+  --surface-subtle: light-dark(#F8FAFE, #0B1120);
+  --surface-input: light-dark(#FFFFFF, #0A0F1D);
+  --surface-chrome: light-dark(rgba(255, 255, 255, 0.92), rgba(10, 15, 29, 0.94));
+
+  --text-main: light-dark(#0F172A, #F1F5F9);
+  --text-secondary: light-dark(#334155, #CBD5E1);
+  --text-muted: light-dark(#475569, #94A3B8);
+
+  --border-card: light-dark(rgba(15, 23, 42, 0.11), rgba(118, 149, 205, 0.22));
+  --border-strong: light-dark(rgba(70, 100, 158, 0.36), rgba(118, 149, 205, 0.40));
+
+  --accent: light-dark(#46649E, #7695CD);
+  --accent-coral: light-dark(#C94D3E, #F5897C);
+
+  --status-ok: light-dark(#15803D, #4ADE80);
+  --status-ok-bg: light-dark(#DCFCE7, rgba(74, 222, 128, 0.14));
+  --status-warn: light-dark(#B45309, #F59E0B);
+  --status-warn-bg: light-dark(#FEF3C7, rgba(245, 158, 11, 0.14));
+  --status-danger: light-dark(#B91C1C, #F87171);
+  --status-danger-bg: light-dark(#FEE2E2, rgba(248, 113, 113, 0.14));
+
+  --scrollbar-thumb: light-dark(rgba(70, 100, 158, 0.35), rgba(118, 149, 205, 0.28));
+  --scrollbar-track: transparent;
+
+  --hero-glow-cobalt: rgba(118, 149, 205, 0.18);
+  --hero-glow-coral: rgba(245, 137, 124, 0.08);
+  --hero-border: rgba(118, 149, 205, 0.28);
+  --banner-coral-bg: rgba(245, 137, 124, 0.12);
+  --banner-warn-bg: rgba(245, 158, 11, 0.10);
+  --banner-border: rgba(245, 137, 124, 0.42);
+  --btn-highlight-border: rgba(255, 255, 255, 0.22);
+  --btn-cobalt-shadow: rgba(118, 149, 205, 0.42);
+
+  accent-color: var(--accent);
+}
+
+@supports (color: color-mix(in oklab, white, black)) {
+  :root {
+    --hero-glow-cobalt: color-mix(in oklab, var(--brand-cobalt) 18%, transparent);
+    --hero-glow-coral: color-mix(in oklab, var(--brand-coral) 8%, transparent);
+    --hero-border: color-mix(in oklab, var(--brand-cobalt) 28%, var(--border-card));
+    --banner-coral-bg: color-mix(in oklab, var(--brand-coral) 16%, transparent);
+    --banner-warn-bg: color-mix(in oklab, var(--status-warn) 11%, transparent);
+    --banner-border: color-mix(in oklab, var(--brand-coral) 45%, transparent);
+    --btn-highlight-border: color-mix(in oklab, #ffffff 22%, var(--brand-cobalt-strong));
+    --btn-cobalt-shadow: color-mix(in oklab, var(--brand-cobalt) 55%, transparent);
+  }
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+html,
+body {
+  background-color: var(--surface-page);
+  color: var(--text-main);
+  font-family: "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+.font-mono,
+code,
+pre,
+kbd,
+samp {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Extension surface shells */
+.ext-popup-body {
+  width: 396px;
+  height: 600px;
+  max-width: 396px;
+  max-height: 600px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ext-sidepanel-body,
+.ext-approval-body {
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#app {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Smooth slim scrollbars with WebKit legacy fallback isolated via @supports not */
+.vault-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .vault-scroll {
+    scrollbar-width: auto;
+  }
+  .vault-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .vault-scroll::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  .vault-scroll::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
+
+/* Focus indicators */
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Surfaces & Vault Hero */
+.card-surface {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-card);
+  border-radius: 0.9rem;
+}
+
+.card-subtle {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-card);
+  border-radius: 0.75rem;
+}
+
+.vault-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface-card);
+  background-image: radial-gradient(
+    115% 95% at 50% 0% var(--in-oklab),
+    var(--hero-glow-cobalt),
+    var(--hero-glow-coral) 46%,
+    transparent 78%
+  );
+  border: 1px solid var(--hero-border);
+  border-radius: 1.05rem;
+}
+
+.vault-chrome-bar {
+  background-color: var(--surface-chrome);
+  backdrop-filter: blur(12px);
+}
+
+.security-alert-banner {
+  background-color: var(--surface-card);
+  background-image: linear-gradient(
+    135deg var(--in-oklab),
+    var(--banner-coral-bg),
+    var(--banner-warn-bg)
+  );
+  border: 1px solid var(--banner-border);
+  border-radius: 0.85rem;
+}
+
+/* Primary Buttons */
+.btn-cobalt {
+  background-color: var(--brand-cobalt-strong);
+  background-image: linear-gradient(
+    180deg var(--in-oklab),
+    var(--brand-cobalt),
+    var(--brand-cobalt-strong)
+  );
+  color: #ffffff;
+  border: 1px solid var(--btn-highlight-border);
+  box-shadow: 0 6px 18px -6px var(--btn-cobalt-shadow);
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+}
+
+.btn-cobalt:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 8px 22px -6px var(--btn-cobalt-shadow);
+}
+
+.btn-cobalt:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-coral {
+  background-color: var(--brand-coral);
+  background-image: linear-gradient(
+    180deg var(--in-oklab),
+    var(--brand-coral),
+    var(--brand-coral-strong)
+  );
+  color: #0b1120;
+  border: 1px solid var(--btn-highlight-border);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.btn-coral:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.btn-coral:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Inputs */
+.ext-input {
+  width: 100%;
+  background-color: var(--surface-input);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.ext-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+.ext-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+/* Single-row tabs with non-color border underline (modern-web-guidance: tabs) */
+.tablist-row {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--border-card);
+}
+
+.tablist-row::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-underline-btn {
+  position: relative;
+  flex: 1 0 auto;
+  min-block-size: 2.25rem;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--text-muted);
+  transition: color 0.14s ease;
+}
+
+.tab-underline-btn:hover {
+  color: var(--text-main);
+}
+
+.tab-underline-btn[aria-selected="true"] {
+  color: var(--accent);
+}
+
+.tab-underline-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2.5px solid var(--accent);
+}
+
+/* Bottom Pinned Navigation Dock (border top indicator via ::before) */
+.dock-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-block-size: 3.1rem;
+  color: var(--text-muted);
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+
+.dock-btn:hover {
+  color: var(--text-main);
+}
+
+.dock-btn[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.dock-btn[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 22% auto;
+  border-block-start: 2.5px solid var(--accent);
+}
+
+/* Native <dialog> top-layer entry & exit animation (modern-web-guidance: dialog + animate-to-from-top-layer) */
+dialog {
+  margin: auto;
+  max-width: min(24rem, calc(100vw - 1.5rem));
+  width: 100%;
+  background-color: var(--surface-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-radius: 1rem;
+  padding: 1.15rem;
+  box-shadow: 0 24px 60px -14px rgba(2, 6, 23, 0.68);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog {
+    transform: translateY(8px) scale(0.95);
+  }
+}
+
+dialog[open] {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(8px) scale(0.95);
+    }
+  }
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(4, 8, 18, 0);
+  backdrop-filter: blur(5px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog[open]::backdrop {
+  background-color: rgba(4, 8, 18, 0.72);
+
+  @starting-style {
+    background-color: rgba(4, 8, 18, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog,
+  dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* Details summary marker cleanup */
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Post-interaction validation (modern-web-guidance: forms) */
+.field-hint {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  margin-bottom: 0.25rem;
+}
+
+.error-msg {
+  display: none;
+  color: var(--status-danger);
+  font-size: 0.72rem;
+  margin-top: 0.25rem;
+}
+
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--status-danger);
+  background-color: var(--status-danger-bg);
+}
+
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg,
+.input-wrap:has(> :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback)) + .error-msg {
+  display: block;
+}
+
+:is(input, select, textarea):is(:user-valid, .user-valid-fallback) {
+  border-color: var(--status-ok);
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Container-adaptive table (modern-web-guidance: responsive-table) */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(380px, 56vh);
+  container-type: inline-size;
+  border: 1px solid var(--border-card);
+  border-radius: 0.8rem;
+  background-color: var(--surface-subtle);
+}
+
+table.ext-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+table.ext-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--surface-elevated);
+}
+
+table.ext-table th,
+table.ext-table td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--border-card);
+}
+
+table.ext-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: var(--surface-card);
+}
+
+@container (width < 520px) {
+  table.ext-table,
+  table.ext-table thead,
+  table.ext-table tbody,
+  table.ext-table tr,
+  table.ext-table th,
+  table.ext-table td {
+    display: block;
+  }
+
+  table.ext-table thead {
+    display: none;
+  }
+
+  table.ext-table tbody {
+    padding: 0.45rem;
+  }
+
+  table.ext-table tr {
+    margin-block-end: 0.5rem;
+    border: 1px solid var(--border-card);
+    border-radius: 0.7rem;
+    background-color: var(--surface-card);
+    overflow: hidden;
+  }
+
+  table.ext-table tr:last-child {
+    margin-block-end: 0;
+  }
+
+  table.ext-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background-color: var(--surface-elevated);
+    border-bottom: 1px solid var(--border-card);
+  }
+
+  table.ext-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  table.ext-table td:last-child {
+    border-bottom: 0;
+  }
+
+  table.ext-table td:nth-child(2)::before {
+    content: var(--label-2, "") ": ";
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  table.ext-table td:nth-child(3)::before {
+    content: var(--label-3, "") ": ";
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  table.ext-table td:nth-child(4)::before {
+    content: var(--label-4, "") ": ";
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+}
+
+/* Windows Forced Colors Mode fallbacks (modern-web-guidance: color) */
+@media (forced-colors: active) {
+  .card-surface,
+  .card-subtle,
+  .vault-hero,
+  .security-alert-banner,
+  .ext-input,
+  dialog {
+    border: 1px solid CanvasText;
+    background-image: none;
+  }
+
+  .btn-cobalt,
+  .btn-coral {
+    background-image: none;
+    border: 2px solid ButtonText;
+    color: ButtonText;
+    background-color: ButtonFace;
+  }
+
+  .tab-underline-btn[aria-selected="true"]::after {
+    border-block-end: 3px solid Highlight;
+  }
+
+  .dock-btn[aria-current="page"]::before {
+    border-block-start: 3px solid Highlight;
+  }
+
+  :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
