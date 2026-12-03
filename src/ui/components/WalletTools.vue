@@ -211,7 +211,7 @@ const broadcastPsbt = async () => {
             id="ext-psbt-to"
             v-model="psbtTo"
             type="text"
-            placeholder="KT... / kt1p..."
+            placeholder="KT... / kt1q... / kt1p..."
             autocorrect="off"
             autocapitalize="none"
             spellcheck="false"

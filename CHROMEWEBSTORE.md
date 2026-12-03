@@ -16,7 +16,7 @@ Manage, send, and receive KristaTech (KRISTA) directly from your browser in seco
 Key Features
 Instant setup with 12 or 24 recovery words, key import, or read-only tracking.
 Clear balance separation between spendable funds, time-locked staking rewards, and pending transfers so locked coins are never spent accidentally.
-Full support for standard (KT...), smart contract (kt1p...), and hardware-style offline transaction workflows.
+Full support for standard (`KT...`), Native SegWit v0 (`kt1q...`), smart contract / Taproot (`kt1p...`), and hardware-style offline transaction workflows.
 Independent payment proof verification so every incoming payment can be confirmed trustlessly.
 Built-in side panel mode for comfortable reading while browsing connected decentralized apps.
 Approve website connection, message signing, and transfer requests inside a dedicated confirmation window showing exact amounts and network fees before anything leaves your device.

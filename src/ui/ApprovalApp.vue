@@ -54,15 +54,19 @@ const asString = (v: unknown): string | null =>
 const asNumber = (v: unknown): number | null =>
   typeof v === 'number' && Number.isFinite(v) ? v : null;
 
-const getAddressBadge = (addr: string): 'TAPROOT' | 'P2PKH' | null => {
+const getAddressBadge = (addr: string): 'TAPROOT' | 'SEGWIT' | 'P2PKH' | null => {
   const lower = addr.toLowerCase();
-  if (lower.startsWith('kt1p') || lower.startsWith('tkt1p') || lower.startsWith('rkt1p')) {
+  if (lower.startsWith('kt1p') || lower.startsWith('tk1p') || lower.startsWith('ktrt1p')) {
     return 'TAPROOT';
   }
+  if (lower.startsWith('kt1q') || lower.startsWith('tk1q') || lower.startsWith('ktrt1q')) {
+    return 'SEGWIT';
+  }
   if (
-    addr.startsWith('KT1') ||
     addr.startsWith('KT') ||
-    lower.startsWith('kt') ||
+    addr.startsWith('kt') ||
+    addr.startsWith('7') ||
+    addr.startsWith('8') ||
     lower.startsWith('m') ||
     lower.startsWith('n')
   ) {

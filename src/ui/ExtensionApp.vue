@@ -1116,7 +1116,7 @@ onBeforeUnmount(() => {
                   autocorrect="off"
                   autocapitalize="none"
                   spellcheck="false"
-                  placeholder="KT... / kt1p... / kristatech:"
+                  placeholder="KT... / kt1q... / kt1p... / kristatech:"
                   class="ext-input mt-1 font-mono text-xs"
                 />
               </div>
