@@ -86,9 +86,9 @@ export const DEFAULT_EXT_ENDPOINTS: Readonly<Record<NetworkId, ExtNetworkEndpoin
     explorerBrowserUrl: 'https://explorer.kristalteknoloji.com'
   }),
   testnet: Object.freeze({
-    electrumUrls: ['wss://testnet-electrum.kristatech.org:50004'],
-    explorerUrl: 'https://testnet.kristatech.org/api',
-    explorerBrowserUrl: 'https://testnet.kristatech.org'
+    electrumUrls: ['wss://testnet-electrum.kristalteknoloji.com'],
+    explorerUrl: 'https://testnet-explorer.kristalteknoloji.com/api',
+    explorerBrowserUrl: 'https://testnet-explorer.kristalteknoloji.com'
   }),
   regtest: Object.freeze({
     electrumUrls: ['ws://127.0.0.1:50003'],

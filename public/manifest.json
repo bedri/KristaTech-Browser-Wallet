@@ -35,14 +35,12 @@
   ],
   "host_permissions": [
     "https://*.kristalteknoloji.com/*",
-    "https://*.kristatech.org/*",
     "https://*.572133.club/*"
   ],
   "content_scripts": [
     {
       "matches": [
         "https://*.kristalteknoloji.com/*",
-        "https://*.kristatech.org/*",
         "https://*.572133.club/*"
       ],
       "js": ["content/inpage.js"],
@@ -52,7 +50,6 @@
     {
       "matches": [
         "https://*.kristalteknoloji.com/*",
-        "https://*.kristatech.org/*",
         "https://*.572133.club/*"
       ],
       "js": ["content/bridge.js"],

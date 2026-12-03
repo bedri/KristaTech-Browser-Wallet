@@ -41,7 +41,7 @@ English (with 17-language UI and terminology guide)
 | Store Icon [REQUIRED] | 128×128 PNG | ✅ Ready | `public/icons/icon-128.png` |
 | Toolbar Icon (Small) | 16×16 / 32×32 / 48×48 PNG | ✅ Ready | `public/icons/icon-{16,32,48}.png` |
 | Screenshot 1 [REQUIRED] | 1280×800 or 640×400 | ⬜ Capture before CWS upload | `docs/screenshots/overview.png` |
-| Privacy Policy URL [REQUIRED] | Public HTTPS URL | ⬜ Publish before CWS upload | `https://kristatech.org/privacy/wallet-extension` |
+| Privacy Policy URL [REQUIRED] | Public HTTPS URL | ✅ Live | `https://kristalteknoloji.com/privacy` |
 
 ## Permissions Justification
 
@@ -51,7 +51,7 @@ English (with 17-language UI and terminology guide)
 | `alarms` | permissions | Runs a background inactivity timer so the unlocked wallet automatically locks after the user's configured timeout even when popup windows are closed. |
 | `sidePanel` | permissions | Allows users to open the full wallet view alongside decentralized websites from the popup action or right-click menu. |
 | `contextMenus` | permissions | Adds two right-click convenience items: opening the KRISTA side panel and validating whether highlighted text on a webpage is a valid KRISTA address. |
-| `https://*.kristalteknoloji.com/*`, `https://*.kristatech.org/*`, `https://*.572133.club/*`, `http://127.0.0.1/*`, `http://localhost/*` | host_permissions | Connects the wallet's `window.krista` signing provider to official KristaTech web portals and local developer instances when the user explicitly visits those sites and approves a connection. |
+| `https://*.kristalteknoloji.com/*`, `https://*.572133.club/*` | host_permissions | Connects the wallet's `window.krista` signing provider to official KristaTech web portals when the user explicitly visits those sites and approves a connection. |
 
 ## Privacy & Data Use
 

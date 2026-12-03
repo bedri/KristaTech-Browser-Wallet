@@ -89,7 +89,7 @@ describe('ExtensionController MV3 Lifecycle, Permissions & 17-Language UI', () =
       network: 'mainnet'
     });
 
-    const origin = 'https://mescal.kristatech.org';
+    const origin = 'https://mescal.kristalteknoloji.com';
 
     // Unconnected site gets empty accounts and 4100 on balance/sign
     assert.deepEqual(await controller.handleDappRequest(origin, 'krista_accounts'), []);

@@ -195,7 +195,7 @@ describe('KRISTA Browser Wallet MV3 End-to-End Regtest (ExtensionController <-> 
     });
 
     const p2pkhAddr = created.state.profile!.publicAddresses.p2pkh[0]!;
-    const origin = 'https://mescal.kristatech.org';
+    const origin = 'https://mescal.kristalteknoloji.com';
 
     // 1) Approve dApp connection
     const connPromise = controller.handleDappRequest(origin, 'krista_requestAccounts');
