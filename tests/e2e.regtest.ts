@@ -9,7 +9,8 @@ import { ElectrumServer, loadConfigFromEnv } from '@kristatech/electrum-server';
 import { ExtensionController } from '../src/core/controller.ts';
 import { createMemoryStorageAdapter } from '../src/core/storage.ts';
 
-const KRISTATECHD_BIN = '/home/bedri/Coin-Projects/KristaTech-KRISTA/src/kristatechd';
+const KRISTATECHD_BIN =
+  process.env.KRISTATECHD_BIN ?? '/home/bedri/Coin-Projects/KristaTech-KRISTA/src/kristatechd';
 const RPC_USER = 'exte2e';
 const RPC_PASS = 'exte2epass';
 
