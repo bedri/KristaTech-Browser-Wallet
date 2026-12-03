@@ -48,9 +48,15 @@ describe('Manifest V3 Security & Asset Audit (dist/)', () => {
     assert.ok(manifest.permissions.includes('alarms'));
     assert.ok(!manifest.host_permissions.includes('<all_urls>'));
     assert.ok(!manifest.host_permissions.some((h: string) => h.includes('localhost') || h.includes('127.0.0.1')), 'Production manifest must not request localhost permissions');
+    assert.ok(!manifest.host_permissions.some((h: string) => h.includes('572133.club') || h.includes('kristatech.org')), 'Production manifest must not contain personal/stale domains');
     for (const cs of manifest.content_scripts) {
       assert.ok(!cs.matches.some((m: string) => m.includes('localhost') || m.includes('127.0.0.1')), 'Production manifest content scripts must not inject on localhost');
+      assert.ok(!cs.matches.some((m: string) => m.includes('572133.club') || m.includes('kristatech.org')), 'Production manifest content scripts must not match personal/stale domains');
     }
+
+    const overviewScreenshot = path.join(ROOT, 'docs/screenshots/overview.png');
+    assert.ok(fs.existsSync(overviewScreenshot), 'Missing docs/screenshots/overview.png for CWS submission');
+    assert.deepEqual(readPngDimensions(overviewScreenshot), { width: 1280, height: 800 });
 
     // Every icon size exists and matches exact PNG dimensions
     for (const [sizeStr, relPath] of Object.entries<string>(manifest.icons)) {

@@ -34,14 +34,12 @@
     "contextMenus"
   ],
   "host_permissions": [
-    "https://*.kristalteknoloji.com/*",
-    "https://*.572133.club/*"
+    "https://*.kristalteknoloji.com/*"
   ],
   "content_scripts": [
     {
       "matches": [
-        "https://*.kristalteknoloji.com/*",
-        "https://*.572133.club/*"
+        "https://*.kristalteknoloji.com/*"
       ],
       "js": ["content/inpage.js"],
       "run_at": "document_start",
@@ -49,8 +47,7 @@
     },
     {
       "matches": [
-        "https://*.kristalteknoloji.com/*",
-        "https://*.572133.club/*"
+        "https://*.kristalteknoloji.com/*"
       ],
       "js": ["content/bridge.js"],
       "run_at": "document_start",

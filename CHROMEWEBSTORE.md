@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — KRISTA Wallet
 
-> Last Updated: 2026-11-22
+> Last Updated: 2026-12-03
 
 ## Store Listing
 
@@ -40,7 +40,7 @@ English (with 17-language UI and terminology guide)
 |-------|-----------|--------|----------|
 | Store Icon [REQUIRED] | 128×128 PNG | ✅ Ready | `public/icons/icon-128.png` |
 | Toolbar Icon (Small) | 16×16 / 32×32 / 48×48 PNG | ✅ Ready | `public/icons/icon-{16,32,48}.png` |
-| Screenshot 1 [REQUIRED] | 1280×800 or 640×400 | ⬜ Capture before CWS upload | `docs/screenshots/overview.png` |
+| Screenshot 1 [REQUIRED] | 1280×800 or 640×400 | ✅ Ready | `docs/screenshots/overview.png` |
 | Privacy Policy URL [REQUIRED] | Public HTTPS URL | ✅ Live | `https://kristalteknoloji.com/privacy` |
 
 ## Permissions Justification
@@ -51,7 +51,7 @@ English (with 17-language UI and terminology guide)
 | `alarms` | permissions | Runs a background inactivity timer so the unlocked wallet automatically locks after the user's configured timeout even when popup windows are closed. |
 | `sidePanel` | permissions | Allows users to open the full wallet view alongside decentralized websites from the popup action or right-click menu. |
 | `contextMenus` | permissions | Adds two right-click convenience items: opening the KRISTA side panel and validating whether highlighted text on a webpage is a valid KRISTA address. |
-| `https://*.kristalteknoloji.com/*`, `https://*.572133.club/*` | host_permissions | Connects the wallet's `window.krista` signing provider to official KristaTech web portals when the user explicitly visits those sites and approves a connection. |
+| `https://*.kristalteknoloji.com/*` | host_permissions | Connects the wallet's `window.krista` signing provider to official KristaTech web portals when the user explicitly visits those sites and approves a connection. |
 
 ## Privacy & Data Use
 
@@ -76,4 +76,4 @@ Zip the contents of `dist/` only (`cd dist && zip -r ../krista-wallet-mv3.zip .`
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 0.1.0 | 2026-11-22 | Initial Manifest V3 release with Popup, Side Panel, SPV verification, dApp approval flow, and 17-language glossary | Draft |
+| 0.1.0 | 2026-12-03 | Initial Manifest V3 release with Popup, Side Panel, SPV verification, dApp approval flow, 17-language glossary, scoped production host permissions, and 1280×800 CWS screenshot | Ready for CWS Upload |
